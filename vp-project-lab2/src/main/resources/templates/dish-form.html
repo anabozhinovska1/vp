@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Dish Form</title>
+    <meta charset="UTF-8">
+</head>
+<body>
+
+<h1 th:text="${dish != null} ? 'Edit Dish' : 'Add New Dish'"></h1>
+
+<!-- форма за додавање ново јадење -->
+<form th:if="${dish == null}" th:action="@{/dishes/add}" method="post">
+    <div>
+        <label>Dish ID:</label>
+        <input type="text" name="dishId" required>
+    </div>
+    <div>
+        <label>Name:</label>
+        <input type="text" name="name" required>
+    </div>
+    <div>
+        <label>Cuisine:</label>
+        <input type="text" name="cuisine" required>
+    </div>
+    <div>
+        <label>Preparation Time:</label>
+        <input type="number" name="preparationTime" required>
+    </div>
+    <button type="submit">Add</button>
+</form>
+
+<!-- форма за уредување постоечко јадење -->
+<form th:if="${dish != null}" th:action="@{/dishes/edit/{id}(id=${dish.id})}" method="post">
+    <div>
+        <label>Dish ID:</label>
+        <input type="text" name="dishId" th:value="${dish.dishId}" required>
+    </div>
+    <div>
+        <label>Name:</label>
+        <input type="text" name="name" th:value="${dish.name}" required>
+    </div>
+    <div>
+        <label>Cuisine:</label>
+        <input type="text" name="cuisine" th:value="${dish.cuisine}" required>
+    </div>
+    <div>
+        <label>Preparation Time:</label>
+        <input type="number" name="preparationTime" th:value="${dish.preparationTime}" required>
+    </div>
+    <button type="submit">Update</button>
+</form>
+
+<br>
+<a th:href="@{/dishes}">Back to Dishes List</a>
+
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>List of Dishes</title>
+    <style>
+        body {
+            width: 900px;
+            margin: auto;
+            font-family: Arial, sans-serif;
+        }
+        table {
+            width: 100%;
+            margin-top: 20px;
+            border-collapse: collapse;
+        }
+        table, td, th {
+            border: 1px solid black;
+            padding: 8px;
+        }
+        th {
+            background-color: #4CAF50;
+            color: white;
+        }
+        button {
+            margin-right: 5px;
+        }
+    </style>
+</head>
+<body>
+<h1>List of Dishes</h1>
+
+
+<div th:if="${error != null}">
+    <p th:text="${error}" style="color:red;"></p>
+</div>
+
+<table>
+    <thead>
+    <tr>
+        <th>Dish ID</th>
+        <th>Name</th>
+        <th>Cuisine</th>
+        <th>Preparation Time</th>
+        <th>Edit / Delete</th>
+        <th>Assign to Chef</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="dish : ${dishes}">
+        <td th:text="${dish.dishId}"></td>
+        <td th:text="${dish.name}"></td>
+        <td th:text="${dish.cuisine}"></td>
+        <td th:text="${dish.preparationTime}"></td>
+
+        <!-- Edit / Delete Actions -->
+        <td>
+            <a th:href="@{'/dishes/dish-form/' + ${dish.id}}">Edit</a>
+            <form th:action="@{'/dishes/delete/' + ${dish.id}}" method="post" style="display:inline;">
+                <button type="submit">Delete</button>
+            </form>
+        </td>
+
+        <!-- Assign to Chef -->
+        <td>
+            <form th:action="@{/dishes/add-to-chef}" method="post">
+                <input type="hidden" name="dishId" th:value="${dish.dishId}"/>
+                <select name="chefId" required>
+                    <option value="" disabled selected>Select chef</option>
+                    <option th:each="chef : ${chefs}" th:value="${chef.id}" th:text="${chef.firstName + ' ' + chef.lastName}"></option>
+                </select>
+                <button type="submit">Assign</button>
+            </form>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+<br/>
+<button><a th:href="@{/dishes/dish-form}">Add New Dish</a></button>
+
+
+</body>
+</html>
